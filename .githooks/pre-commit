@@ -1,0 +1,12 @@
+#!/bin/sh
+# src/ 가 변경된 커밋이면 dist를 재빌드해서 함께 스테이징한다(stale dist 방지).
+
+if git diff --cached --name-only | grep -q '^src/'; then
+  echo "[pre-commit] src 변경 감지 → dist 재빌드(tsc)..."
+  npm run build || {
+    echo "[pre-commit] 빌드 실패 — 커밋을 중단합니다."
+    exit 1
+  }
+  git add dist
+  echo "[pre-commit] dist 갱신 완료."
+fi

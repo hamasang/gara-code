@@ -1,0 +1,23 @@
+# 의존성
+node_modules/
+
+# dist/ 는 커밋한다 (설치 시 빌드 불필요 — 받는 PC에 tsc가 없어도 동작)
+
+# 패키지 tarball
+*.tgz
+*.tar.gz
+*.zip
+
+# 로그/임시
+*.log
+.DS_Store
+Thumbs.db
+
+# 에디터
+.vscode/
+.idea/
+
+# 개인 설정/비밀 (혹시라도 프로젝트 폴더에 생기면 제외)
+.gara/
+.env
+*.local
